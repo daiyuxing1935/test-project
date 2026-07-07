@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简易测试网站</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f9; color: #333; }
+    header { background: #4b79a1; color: #fff; padding: 24px 16px; text-align: center; }
+    main { max-width: 900px; margin: 24px auto; padding: 16px; background: #fff; border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card { padding: 18px; border: 1px solid #e0e4eb; border-radius: 10px; background: #fbfdff; }
+    .card h3 { margin-top: 0; color: #1b304a; }
+    .button { display: inline-block; margin-top: 12px; padding: 10px 16px; background: #4b79a1; color: #fff; text-decoration: none; border-radius: 8px; border: none; cursor: pointer; }
+    .button:hover { background: #3a6489; }
+    input[type="text"] { width: 100%; padding: 10px; border: 1px solid #b8c2d1; border-radius: 8px; margin-top: 8px; }
+    footer { text-align: center; padding: 14px 8px; color: #666; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>简易HTML测试网站</h1>
+    <p>这是一个简单的静态页面，用于测试 HTML/CSS/JavaScript。</p>
+  </header>
+  <main>
+    <section>
+      <h2>欢迎</h2>
+      <p>这个页面包含一个响应式布局、卡片示例、交互按钮和一个简单的表单。</p>
+    </section>
+    <div class="cards">
+      <div class="card">
+        <h3>功能 1</h3>
+        <p>这是一个漂亮的卡片区域，适合展示内容块或测试布局效果。</p>
+      </div>
+      <div class="card">
+        <h3>功能 2</h3>
+        <p>你可以在这里添加更多测试内容，例如图像、表格或嵌入组件。</p>
+      </div>
+      <div class="card">
+        <h3>功能 3</h3>
+        <p>尝试在浏览器中调整窗口大小，观察布局是否响应式。</p>
+      </div>
+    </div>
+    <section style="margin-top:24px;">
+      <h2>交互测试</h2>
+      <button class="button" id="alertBtn">点击显示提示</button>
+      <p id="statusText" style="margin-top:16px; color:#48506c;"></p>
+    </section>
+    <section style="margin-top:24px;">
+      <h2>快速表单</h2>
+      <form id="sampleForm">
+        <label>姓名：<br><input type="text" id="nameInput" placeholder="请输入姓名"></label>
+        <button class="button" type="submit">提交</button>
+      </form>
+      <p id="formResult" style="margin-top:12px; color:#3a5a89;"></p>
+    </section>
+  </main>
+  <footer>测试网站由本地 HTML 文件生成，可直接在浏览器中打开查看。</footer>
+  <script>
+    document.getElementById('alertBtn').addEventListener('click', function() {
+      document.getElementById('statusText').textContent = '按钮已点击！这是一个来自 JavaScript 的即时反馈。';
+    });
+    document.getElementById('sampleForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      var name = document.getElementById('nameInput').value.trim();
+      document.getElementById('formResult').textContent = name ? '已收到：' + name : '请输入姓名后再提交。';
+    });
+  </script>
+</body>
+</html>
